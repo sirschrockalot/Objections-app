@@ -1,6 +1,5 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   /* config options here */
   // Request size limits to prevent DoS attacks
   experimental: {
@@ -34,7 +33,7 @@ const nextConfig: NextConfig = {
         path: false,
         'async_hooks': false,
       };
-      
+
       // Ignore mongoose and related server-only packages in client bundle
       config.externals = config.externals || [];
       config.externals.push({
@@ -42,7 +41,7 @@ const nextConfig: NextConfig = {
         'mongodb': 'commonjs mongodb',
         'node-cache': 'commonjs node-cache',
       });
-      
+
       // Prevent server-only lib files from being bundled in client
       // Using 'false' tells webpack to ignore these modules
       config.resolve.alias = {
