@@ -36,6 +36,7 @@ const categoryColors: Record<string, string> = {
   'Property': 'bg-green-100 text-green-800 border-green-300',
   'Financial': 'bg-blue-100 text-blue-800 border-blue-300',
   'Interest': 'bg-orange-100 text-orange-800 border-orange-300',
+  'Psychology': 'bg-pink-100 text-pink-800 border-pink-300',
 };
 
 const ObjectionCard = forwardRef<ObjectionCardRef, ObjectionCardProps>(
@@ -215,8 +216,16 @@ const ObjectionCard = forwardRef<ObjectionCardRef, ObjectionCardProps>(
                   {objection.dealType === 'acquisition' ? 'Acquisition' : 'Dispo'}
                 </span>
               )}
+              {objection.technique && (
+                <span
+                  className="text-xs font-medium px-2 py-1 rounded bg-indigo-50 text-indigo-700 border border-indigo-200"
+                  aria-label={`Technique: ${objection.technique}`}
+                >
+                  {objection.technique}
+                </span>
+              )}
               {objection.difficulty && (
-                <span 
+                <span
                   className="text-xs font-medium px-2 py-1 rounded bg-gray-200 text-gray-700"
                   aria-label={`Difficulty: ${objection.difficulty}`}
                 >

@@ -16,6 +16,7 @@ export interface Objection {
   category: string;
   dealType?: DealType;
   difficulty?: 'beginner' | 'intermediate' | 'advanced';
+  technique?: string;
   defaultResponses: Response[];
   customResponses: Response[];
   personalNote?: string;
