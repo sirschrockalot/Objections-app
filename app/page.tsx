@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Objection, Response, PracticeSession } from '@/types';
+import { Objection, Response, PracticeSession, DealType } from '@/types';
 import { 
   getObjections,
   getObjectionsSync,
@@ -60,6 +60,11 @@ export default function Home() {
   const [showMarketIntelligence, setShowMarketIntelligence] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [dealTypeFilter, setDealTypeFilter] = useState<DealType | 'all'>(() => {
+    if (typeof window === 'undefined') return 'all';
+    const stored = localStorage.getItem('dealTypeFilter');
+    return stored === 'acquisition' || stored === 'dispo' ? stored : 'all';
+  });
   const [practiceMode, setPracticeMode] = useState<PracticeMode>('random');
   const [showFilters, setShowFilters] = useState(false);
   const sessionStartTime = useRef<number | null>(null);
@@ -122,6 +127,10 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    localStorage.setItem('dealTypeFilter', dealTypeFilter);
+  }, [dealTypeFilter]);
+
+  useEffect(() => {
     // Skip if allObjections is empty (still loading)
     if (allObjections.length === 0) return;
 
@@ -140,12 +149,20 @@ export default function Home() {
       filtered = filtered.filter(obj => obj.category === selectedCategory);
     }
 
+    // Apply deal type filter (Acquisition vs Dispo)
+    if (dealTypeFilter !== 'all') {
+      filtered = filtered.filter(obj => obj.dealType === dealTypeFilter);
+    }
+
     // Apply practice mode filter (async - will update when data loads)
     if (practiceMode === 'weakness') {
       getObjectionsNeedingPractice(3).then(needsPractice => {
         setFilteredObjections(prev => {
           const updated = getObjectionsSync();
-          const filtered = updated.filter(obj => needsPractice.includes(obj.id));
+          let filtered = updated.filter(obj => needsPractice.includes(obj.id));
+          if (dealTypeFilter !== 'all') {
+            filtered = filtered.filter(obj => obj.dealType === dealTypeFilter);
+          }
           if (prev.length !== filtered.length) return filtered;
           const idsChanged = prev.some((p, i) => p.id !== filtered[i]?.id);
           return idsChanged ? filtered : prev;
@@ -163,6 +180,9 @@ export default function Home() {
           } else {
             filtered = updated.filter(obj => dueForReview.includes(obj.id));
           }
+          if (dealTypeFilter !== 'all') {
+            filtered = filtered.filter(obj => obj.dealType === dealTypeFilter);
+          }
           if (prev.length !== filtered.length) return filtered;
           const idsChanged = prev.some((p, i) => p.id !== filtered[i]?.id);
           return idsChanged ? filtered : prev;
@@ -179,7 +199,7 @@ export default function Home() {
       if (idsChanged) return filtered;
       return prev; // No changes, return previous state
     });
-  }, [searchQuery, selectedCategory, practiceMode, allObjections]);
+  }, [searchQuery, selectedCategory, dealTypeFilter, practiceMode, allObjections]);
 
   const getAvailableObjections = () => {
     return filteredObjections.length > 0 ? filteredObjections : allObjections;
@@ -698,6 +718,36 @@ export default function Home() {
                         <X className="w-5 h-5" />
                       </button>
                     )}
+                  </div>
+
+                  {/* Deal Type Filter (Acquisition vs Dispo) */}
+                  <div>
+                    <label className="text-sm font-medium text-gray-700 mb-2 block">
+                      Team
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      <Button
+                        variant={dealTypeFilter === 'all' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setDealTypeFilter('all')}
+                      >
+                        All
+                      </Button>
+                      <Button
+                        variant={dealTypeFilter === 'acquisition' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setDealTypeFilter('acquisition')}
+                      >
+                        Acquisition
+                      </Button>
+                      <Button
+                        variant={dealTypeFilter === 'dispo' ? 'default' : 'outline'}
+                        size="sm"
+                        onClick={() => setDealTypeFilter('dispo')}
+                      >
+                        Dispo
+                      </Button>
+                    </div>
                   </div>
 
                   {/* Category Filter */}

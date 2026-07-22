@@ -13,7 +13,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "2",
@@ -27,7 +28,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "3",
@@ -41,7 +43,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "4",
@@ -55,7 +58,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "5",
@@ -69,7 +73,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "6",
@@ -83,7 +88,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "7",
@@ -97,7 +103,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "8",
@@ -111,7 +118,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "9",
@@ -125,7 +133,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "10",
@@ -139,7 +148,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "11",
@@ -153,7 +163,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "12",
@@ -167,7 +178,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "13",
@@ -181,7 +193,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "14",
@@ -195,7 +208,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "15",
@@ -209,7 +223,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "16",
@@ -223,7 +238,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "17",
@@ -237,7 +253,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "18",
@@ -251,7 +268,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "19",
@@ -265,7 +283,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "20",
@@ -279,7 +298,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "dispo"
   },
   {
     "id": "d9751c8e-2544-4f3e-8d82-a8e0e020b25b",
@@ -293,7 +313,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "26ea0b71-d6a9-4f33-9424-c45221835115",
@@ -307,7 +328,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "e828cb20-c0af-4afa-989f-a1f0cfef3487",
@@ -321,7 +343,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "94a440d1-953f-424d-8f8d-699e2ec5a907",
@@ -335,7 +358,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "f6e13294-d8be-4c62-9756-84acf4bbc9af",
@@ -349,7 +373,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "1c1ba791-8e05-4a7f-a432-6e194ec60f76",
@@ -363,7 +388,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "5a294523-b6be-4d84-a7c4-57015ca51083",
@@ -377,7 +403,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "c39e8b1b-1c51-491d-87bb-8ae4b8dbf810",
@@ -391,7 +418,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "42d038eb-12bb-4e3f-a45c-f1791a7e83ee",
@@ -405,7 +433,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "0574f7bd-44d7-450c-8689-a366cd97d06b",
@@ -419,7 +448,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "e657bd90-f954-47a2-a177-df0ace245346",
@@ -433,7 +463,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "b6b06451-a7ef-4e7d-8183-06fe2de02e7d",
@@ -447,7 +478,8 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   },
   {
     "id": "13a56a4b-41ab-4c49-a536-e0c1669cd650",
@@ -461,6 +493,7 @@ export const initialObjections: Objection[] = [
         "isCustom": false
       }
     ],
-    "customResponses": []
+    "customResponses": [],
+    "dealType": "acquisition"
   }
 ];

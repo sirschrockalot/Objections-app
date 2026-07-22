@@ -8,10 +8,13 @@ export interface Response {
   upvotedBy?: string[];
 }
 
+export type DealType = 'acquisition' | 'dispo';
+
 export interface Objection {
   id: string;
   text: string;
   category: string;
+  dealType?: DealType;
   difficulty?: 'beginner' | 'intermediate' | 'advanced';
   defaultResponses: Response[];
   customResponses: Response[];

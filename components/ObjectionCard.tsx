@@ -203,6 +203,18 @@ const ObjectionCard = forwardRef<ObjectionCardRef, ObjectionCardProps>(
               >
                 {objection.category}
               </span>
+              {objection.dealType && (
+                <span
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${
+                    objection.dealType === 'acquisition'
+                      ? 'bg-purple-100 text-purple-800 border-purple-300'
+                      : 'bg-teal-100 text-teal-800 border-teal-300'
+                  }`}
+                  aria-label={`Team: ${objection.dealType}`}
+                >
+                  {objection.dealType === 'acquisition' ? 'Acquisition' : 'Dispo'}
+                </span>
+              )}
               {objection.difficulty && (
                 <span 
                   className="text-xs font-medium px-2 py-1 rounded bg-gray-200 text-gray-700"
