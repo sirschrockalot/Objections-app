@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import RegisterServiceWorker from "./register-sw";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import { connection } from "next/server";
+import ShellFrame from "@/components/ShellFrame";
+import { shellEnabled } from "@/lib/shell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,11 +22,19 @@ export const metadata: Metadata = {
   description: "Master your responses to buyer objections and build confidence in your sales conversations. Practice makes perfect.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Render per request so the suite-bar switch (SHELL_ENABLED) is read at runtime, not at build.
+  await connection();
+  const app = (
+    <ThemeProvider>
+      <RegisterServiceWorker />
+      {children}
+    </ThemeProvider>
+  );
   return (
     <html lang="en">
       <head>
@@ -37,10 +48,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider>
-          <RegisterServiceWorker />
-          {children}
-        </ThemeProvider>
+        {shellEnabled() ? <ShellFrame>{app}</ShellFrame> : app}
       </body>
     </html>
   );
