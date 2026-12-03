@@ -25,7 +25,11 @@ export default function AuthGuard({ children }: AuthGuardProps) {
   const [mustChangePassword, setMustChangePassword] = useState(false);
   const [sharedLoginUrl, setSharedLoginUrl] = useState<string | null>(null);
   const [sharedDenied, setSharedDenied] = useState<string | null>(null);
-  const [usePassword, setUsePassword] = useState(false);
+  // Hidden break-glass: ?password=1 shows the old password form (for when the suite login is down).
+  // The "Loading" screen renders first either way, so reading the URL here cannot cause a mismatch.
+  const [usePassword] = useState(
+    () => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('password') === '1',
+  );
 
   useEffect(() => {
     let activityCleanup: (() => void) | null = null;
@@ -149,9 +153,6 @@ export default function AuthGuard({ children }: AuthGuardProps) {
               Sign in with Presidential Digs
             </a>
           )}
-          <button type="button" onClick={() => setUsePassword(true)} className="mt-4 text-sm text-gray-500 underline">
-            Use a password instead
-          </button>
         </div>
       </div>
     );
