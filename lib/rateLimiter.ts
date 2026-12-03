@@ -80,10 +80,14 @@ export interface RateLimitResult {
  * Uses in-memory cache first, then MongoDB as fallback
  */
 export async function checkRateLimit(
-  identifier: string,
+  who: string,
   config: RateLimitConfig
 ): Promise<RateLimitResult> {
   const now = Date.now();
+  // One counter per person AND per limit type. Before this, login (5 per 15 min), writes (100 per
+  // min) and reads (200 per min) all shared a single counter whose window was set by whichever
+  // call came first, so ordinary page loads could lock a user out of the data routes.
+  const identifier = `${config.maxRequests}/${config.windowMs}:${who}`;
   const cacheKey = `ratelimit:${identifier}`;
   
   // Try in-memory cache first

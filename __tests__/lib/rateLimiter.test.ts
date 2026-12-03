@@ -95,6 +95,31 @@ describe('Rate Limiter', () => {
       expect(result3.remaining).toBe(0);
     });
 
+    it('keeps a separate counter for each limit type', async () => {
+      const strict = { maxRequests: 2, windowMs: 900000 };
+      const lenient = { maxRequests: 200, windowMs: 60000 };
+      const identifier = 'test-user-separate-1';
+
+      // Using up the strict (login-style) limit must not touch the lenient (read-style) one.
+      await checkRateLimit(identifier, strict);
+      await checkRateLimit(identifier, strict);
+      expect((await checkRateLimit(identifier, strict)).allowed).toBe(false);
+      const read = await checkRateLimit(identifier, lenient);
+      expect(read.allowed).toBe(true);
+      expect(read.remaining).toBe(199);
+    });
+
+    it('does not let many reads use up the strict limit', async () => {
+      const strict = { maxRequests: 2, windowMs: 900000 };
+      const lenient = { maxRequests: 200, windowMs: 60000 };
+      const identifier = 'test-user-separate-2';
+
+      for (let i = 0; i < 10; i++) await checkRateLimit(identifier, lenient);
+      const login = await checkRateLimit(identifier, strict);
+      expect(login.allowed).toBe(true);
+      expect(login.remaining).toBe(1);
+    });
+
     it('should reset after window expires', async () => {
       const config = { maxRequests: 2, windowMs: 200 }; // 200ms window
       const identifier = 'test-ip-unique-3';
