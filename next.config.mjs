@@ -110,10 +110,10 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline'", // unsafe-eval needed for Next.js, unsafe-inline for inline scripts
+              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://shell.presidentialdigs.com", // unsafe-eval needed for Next.js, unsafe-inline for inline scripts; shell host is the suite bar
               "style-src 'self' 'unsafe-inline'", // unsafe-inline needed for Next.js styles
               "img-src 'self' data: https:",
-              "font-src 'self' data:",
+              "font-src 'self' data: https://shell.presidentialdigs.com",
               "connect-src 'self'",
               "frame-ancestors 'none'",
             ].join('; '),
