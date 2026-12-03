@@ -4,6 +4,7 @@
  */
 
 import { error as logError } from './logger';
+import { endSharedSession } from './sharedSession';
 
 export interface User {
   id: string;
@@ -241,6 +242,8 @@ export async function clearCurrentUser(): Promise<void> {
   localStorage.removeItem(USER_ID_STORAGE_KEY);
   localStorage.removeItem('auth-token');
   localStorage.removeItem('refresh-token');
+  // Signing out here ends the whole Presidential Digs session (no-op when shared sign-in is off).
+  await endSharedSession();
 }
 
 /**
