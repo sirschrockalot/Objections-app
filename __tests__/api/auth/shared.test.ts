@@ -5,9 +5,10 @@ jest.mock('@/lib/mongodb', () => ({ __esModule: true, default: jest.fn().mockRes
 jest.mock('@/lib/models/User', () => ({ __esModule: true, default: { findOne: jest.fn(), create: jest.fn() } }));
 jest.mock('@/lib/models/UserActivity', () => ({ __esModule: true, default: { create: jest.fn() } }));
 jest.mock('@/lib/jwt', () => ({ signToken: jest.fn(() => 'access'), signRefreshToken: jest.fn(() => 'refresh') }));
+const mockLimit = jest.fn().mockResolvedValue({ allowed: true, remaining: 99 });
 jest.mock('@/lib/rateLimiter', () => ({
   __esModule: true,
-  createRateLimitMiddleware: jest.fn(() => jest.fn().mockResolvedValue({ allowed: true, remaining: 99 })),
+  createRateLimitMiddleware: jest.fn(() => mockLimit),
   RATE_LIMITS: { auth: {}, read: {} },
 }));
 jest.mock('@/lib/errorHandler', () => ({ getSafeErrorMessage: jest.fn((_e, d) => d), logError: jest.fn() }));
@@ -54,6 +55,12 @@ describe('POST /api/auth/shared', () => {
     const res = await POST(req());
     expect(res.status).toBe(401);
     expect((await res.json()).loginUrl).toBe('https://login.presidentialdigs.com');
+  });
+  it('does not count signed-out probes against the login limit', async () => {
+    (resolvePdSession as jest.Mock).mockResolvedValue({ status: 'none' });
+    await POST(req());
+    await POST(req());
+    expect(mockLimit).not.toHaveBeenCalled();
   });
   it('fails open (404) when login is unreachable', async () => {
     (resolvePdSession as jest.Mock).mockResolvedValue({ status: 'unknown' });
