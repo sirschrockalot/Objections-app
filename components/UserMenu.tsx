@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { getCurrentUser, clearCurrentUser, trackUserActivity } from '@/lib/auth';
+import { getCurrentUser, clearCurrentUser, trackUserActivity, setCurrentUser } from '@/lib/auth';
+import { trySharedSignIn } from '@/lib/sharedSession';
 import { Button } from '@/components/ui/button';
 import { User, LogOut, Settings, Shield } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -54,6 +55,17 @@ export default function UserMenu() {
     setUser(currentUser);
     if (currentUser) {
       void checkAdminStatus();
+    }
+
+    // The home page is not behind the sign-in guard, so pick up a Presidential Digs session here too.
+    // Once per page load; if it is off or there is no suite session, the Login button stays.
+    if (!currentUser) {
+      void trySharedSignIn().then((shared) => {
+        if (shared.status === 'signed-in') {
+          setCurrentUser(shared.user);
+          handleStorageChange();
+        }
+      });
     }
 
     window.addEventListener('storage', handleStorageChange);
