@@ -24,9 +24,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ enabled: false }, { status: 404 });
   }
   try {
-    const rateLimitResult = await authRateLimit(request);
-    if (!rateLimitResult.allowed) return rateLimitResult.response!;
-
     const session = await resolvePdSession(cookieValue(request, PD_COOKIE));
     if (session.status === 'unknown') {
       // Login is unreachable: fail open to the password form rather than lock people out.
@@ -35,6 +32,11 @@ export async function POST(request: NextRequest) {
     if (session.status !== 'ok') {
       return NextResponse.json({ enabled: true, loginUrl: loginBase() }, { status: 401 });
     }
+
+    // Rate limit only real sign-ins. Signed-out visitors probe this route on every page load, and
+    // counting those used up the login limit, which then hid the Presidential Digs button.
+    const rateLimitResult = await authRateLimit(request);
+    if (!rateLimitResult.allowed) return rateLimitResult.response!;
 
     await connectDB();
     const email = session.user.email;

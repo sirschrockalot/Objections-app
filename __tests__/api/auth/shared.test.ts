@@ -21,6 +21,7 @@ jest.mock('@/lib/sharedFlag', () => ({ sharedSessionEnabled: jest.fn() }));
 
 import { NextRequest } from 'next/server';
 import { POST } from '@/app/api/auth/shared/route';
+import { createRateLimitMiddleware } from '@/lib/rateLimiter';
 import User from '@/lib/models/User';
 import { resolvePdSession } from '@/lib/pdSession';
 import { sharedSessionEnabled } from '@/lib/sharedFlag';
@@ -36,6 +37,8 @@ const record = (over: Record<string, unknown> = {}) => ({
   save: jest.fn(),
   ...over,
 });
+// beforeEach clears mock history, so grab the limiter the route created at load time now.
+const limiter = (createRateLimitMiddleware as jest.Mock).mock.results[0].value as jest.Mock;
 const ok = { status: 'ok', user: { sub: 's', email: 'a@presidentialdigs.com', name: 'A' } };
 
 beforeEach(() => {
@@ -54,6 +57,12 @@ describe('POST /api/auth/shared', () => {
     const res = await POST(req());
     expect(res.status).toBe(401);
     expect((await res.json()).loginUrl).toBe('https://login.presidentialdigs.com');
+  });
+  it('does not count signed-out probes against the login limit', async () => {
+    (resolvePdSession as jest.Mock).mockResolvedValue({ status: 'none' });
+    await POST(req());
+    await POST(req());
+    expect(limiter).not.toHaveBeenCalled();
   });
   it('fails open (404) when login is unreachable', async () => {
     (resolvePdSession as jest.Mock).mockResolvedValue({ status: 'unknown' });
