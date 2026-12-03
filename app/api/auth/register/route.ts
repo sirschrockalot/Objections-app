@@ -7,10 +7,18 @@ import { createRateLimitMiddleware, RATE_LIMITS } from '@/lib/rateLimiter';
 import { validatePassword } from '@/lib/passwordValidation';
 import { sanitizeEmail } from '@/lib/inputValidation';
 import { getSafeErrorMessage, logError } from '@/lib/errorHandler';
+import { sharedSessionEnabled } from '@/lib/sharedFlag';
 
 const registerRateLimit = createRateLimitMiddleware(RATE_LIMITS.auth);
 
 export async function POST(request: NextRequest) {
+  // With Presidential Digs sign-in on, accounts come from it; open self-registration is closed.
+  if (sharedSessionEnabled()) {
+    return NextResponse.json(
+      { error: 'Accounts are created automatically when you sign in with Presidential Digs.' },
+      { status: 403 }
+    );
+  }
   try {
     // Apply rate limiting
     const rateLimitResult = await registerRateLimit(request);

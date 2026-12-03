@@ -1,0 +1,33 @@
+# Presidential Digs shared sign-in
+
+Lets people sign in once with their company Google account (via `login.presidentialdigs.com`) and arrive here signed in. Off by default; the password form keeps working.
+
+## How it works
+
+1. `AuthGuard` calls `POST /api/auth/shared` when nobody is signed in locally.
+2. The server verifies the `pd_session` cookie (ES256, JWKS from login) and asks login whether it is still live.
+3. It finds the user by email (`username`), creates one for a company-domain email if missing (never an admin), and returns this app's own `token` and `refreshToken`, the same body as `/api/auth/login`.
+4. Not signed in at login: 401 with `loginUrl`, and the page shows "Sign in with Presidential Digs". Login unreachable or flag off: 404, and the password form shows as before.
+5. Signing out here calls `/api/auth/shared/logout`, which ends the suite session at login.
+
+The cookie is only sent to `*.presidentialdigs.com`, so this works on `practice.presidentialdigs.com`, not on the `herokuapp.com` address.
+
+## Heroku config
+
+| Variable | Meaning |
+|---|---|
+| `SHARED_SESSION_ENABLED` | `true` turns it on. Anything else is off. Also closes open self-registration. |
+| `SHARED_SESSION_ALLOWED_EMAILS` | Optional comma-separated canary list. Empty means everyone on an allowed domain. |
+| `AUTH_ALLOWED_EMAIL_DOMAINS` | Optional, defaults to `presidentialdigs.com`. |
+| `PD_LOGIN_URL` | Optional, defaults to `https://login.presidentialdigs.com`. |
+
+No rebuild is needed to change any of these (restart only).
+
+## Rollback
+
+`heroku config:set SHARED_SESSION_ENABLED=false -a objections-app`. Password sign-in and registration return to how they were.
+
+## Known limits
+
+- Signing out of another Presidential Digs app does not end an existing local session here until its short-lived access token expires and cannot be refreshed.
+- Accounts made by shared sign-in have no usable password.
